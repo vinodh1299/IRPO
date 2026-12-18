@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ───────────── IRPO brand tokens (docs/IRPO_COLOR_PALETTE.md) ───────────── */
+@theme {
+  /* IRPO brand palette: see docs/IRPO_COLOR_PALETTE.md */
+  --color-white: #ffffff;
+  --color-cream: #f6f3e3;        /* brand cream: page background */
+  --color-mist: #fbf9f0;         /* cream-50: alternate sections */
+  --color-mist-2: #efe8d2;
+  --color-line: #e3dcc6;
+  --color-ink: #2b1a1c;
+  --color-ink-2: #4a3836;
+  --color-ink-3: #6b5b57;        /* muted */
+
+  --color-maroon-50: #f8eeee;
+  --color-maroon-100: #efd9da;
+  --color-maroon-200: #ddb3b6;
+  --color-maroon-300: #c4868b;
+  --color-maroon-400: #a05058;
+  --color-maroon-500: #7a2a33;
+  --color-maroon-600: #5c1a22;
+  --color-maroon-700: #3d0d13;   /* Deep Maroon (brand) */
+  --color-maroon-800: #2f0706;   /* Maroon Deep */
+  --color-maroon-900: #1e040b;   /* Maroon Black */
+  --color-maroon-950: #160308;
+
+  --color-gold-50: #faf5e6;
+  --color-gold-100: #f3e8c6;
+  --color-gold-200: #e8d29a;
+  --color-gold-300: #dbc07e;
+  --color-gold-400: #cca74e;     /* Heritage Gold (brand) */
+  --color-gold-500: #b38d32;
+  --color-gold-600: #8a6a1f;     /* text-safe gold on light */
+  --color-gold-700: #6a522c;
+  --color-gold-800: #4a3a1f;
+  --color-gold-900: #2e2413;
+
+  --color-green-50: #f2f5e6;
+  --color-green-100: #e2eac8;
+  --color-green-200: #c6d49a;
+  --color-green-300: #9fb36e;
+  --color-green-400: #7c9356;
+  --color-green-500: #617628;    /* Laurel Green (brand) */
+  --color-green-600: #4f5f1f;
+  --color-green-700: #3f4c19;
+
+  --color-alert: #b00020;        /* errors only */
+  --color-alert-50: #fcebed;
+  --color-alert-200: #f2bac2;
+  --color-ok: #4f5f1f;
+  --color-ok-50: #f2f5e6;
+  --color-ok-200: #c6d49a;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-noto), "Noto Sans", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-card: 0 1px 2px rgb(61 13 19 / 0.06), 0 8px 24px -8px rgb(61 13 19 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(61 13 19 / 0.08), 0 18px 40px -12px rgb(61 13 19 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--color-maroon-300) var(--color-cream);
+  scroll-padding-top: 7rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-maroon-700);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-maroon-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-maroon-700);
+  accent-color: var(--color-maroon-700);
+}
+::placeholder {
+  color: var(--color-ink-3);
+  opacity: 0.85;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Hero entrance: one authored moment */
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-photo {
+  animation: settle 2.4s var(--ease-out) both;
+}
+.rise {
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .rise {
+    animation: none;
+  }
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  min-height: 3rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-white);
+  padding: 0.6rem 0.85rem;
+  font-size: 1rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field:hover {
+  border-color: var(--color-maroon-300);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-maroon-500);
+  box-shadow: 0 0 0 3px rgb(122 42 51 / 0.18);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-alert);
+}
+textarea.field {
+  min-height: 8rem;
+  resize: vertical;
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%232b1a1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.5rem;
+}

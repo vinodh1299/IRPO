@@ -1,0 +1,10 @@
+{
+  "note": "Placeholder photography for the prototype, from Unsplash under the Unsplash License. Replace with IRPO's own photos (with consent) before launch.",
+  "images": {
+    "community.webp": {"source": "https://unsplash.com/photos/IpRIguCAQes", "subject": "Monpa families seated outdoors, Arunachal Pradesh"},
+    "children.webp": {"source": "https://unsplash.com/photos/3TXgon-EHy8", "subject": "Children standing together in a rural setting"},
+    "classroom.webp": {"source": "https://unsplash.com/photos/OcDJhBm8Jnc", "subject": "School classroom, Chennai"},
+    "march.webp": {"source": "https://unsplash.com/photos/EcIM3_l2EJ8", "subject": "Crowd on a street with the national flag, New Delhi"},
+    "women-gathered.webp": {"source": "https://unsplash.com/photos/ReQ5UBSlDQw", "subject": "Women in traditional attire gathered together"}
+  }
+}
